@@ -42,7 +42,7 @@ class AppHeader extends HTMLElement {
         <header class="w-full sticky top-0 z-40 bg-midnightViolet text-brandBlush backdrop-blur-md border-b border-brandTaupe/40 px-4 lg:px-8 py-3 flex items-center justify-between shadow-md transition-colors">
         <a href="/">
         <div class="flex items-center gap-3">
-            <img src="Image/logo1.png" alt="PustakaTranslate Logo" class="h-8 w-auto object-contain aspect-[16/9]" />
+            <img src="/static/Image/logo1.png" alt="PustakaTranslate Logo" class="h-8 w-auto object-contain aspect-[16/9]" />
             <div>
                 <h1 class="font-serif text-lg font-bold tracking-tight text-brandBlush">Tinta Ritma</h1>
                 <p class="text-[10px] tracking-widest uppercase font-semibold text-brandMint">Workbench Translator</p>
@@ -131,12 +131,12 @@ class AppHeader extends HTMLElement {
                 <div class="grid grid-cols-2 gap-4 items-center">
                     <!-- Logo Box 1 (Light Background) -->
                     <div class="aspect-square bg-white border border-brandTaupe/60 dark:border-white/10 rounded-xl p-4 flex items-center justify-center shadow-sm hover:shadow transition">
-                        <img src="Image/logo2.png" alt="Tinta Ritma Logo Light Variant" class="w-full h-full object-contain">
+                        <img src="/static/Image/logo2.png" alt="Tinta Ritma Logo Light Variant" class="w-full h-full object-contain">
                     </div>
 
                     <!-- Logo Box 2 (Dark Background) -->
                     <div class="aspect-square bg-midnightViolet border border-brandTaupe/60 dark:border-white/10 rounded-xl p-4 flex items-center justify-center shadow-sm hover:shadow transition">
-                        <img src="Image/logo1.png" alt="Tinta Ritma Logo Dark Variant" class="w-full h-full object-contain">
+                        <img src="/static/Image/logo1.png" alt="Tinta Ritma Logo Dark Variant" class="w-full h-full object-contain">
                     </div>
                 </div>
 
