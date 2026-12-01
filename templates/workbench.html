@@ -229,7 +229,21 @@
                                 </div>
                             </div>
                         </div>
+                        <!-- Panel 2: Semantic / Interpretive Meaning Translation -->
+                        <div id="panel-semantic" class="hidden h-full">
+                            <div class="text-[11px] font-mono text-midnightViolet/70 dark:text-brandMint mb-2 flex items-center justify-between">
+                                <span><i class="fa-solid fa-lightbulb"></i> Meaning-Equivalent Translation (Same Structure):</span>
+                                <span class="text-[10px] italic">Conveys core intent &amp; emotion</span>
+                            </div>
 
+                            <div id="semantic-text" class="handwriting-text focus:outline-none p-4 border border-dashed border-brandTaupe/60 rounded-lg min-h-[220px] bg-white/30 dark:bg-black/20 flex flex-col items-center justify-center whitespace-pre-line leading-loose text-center text-lg md:text-xl" contenteditable="true">
+                                {% if semantic_result %}
+                                    {{ semantic_result }}
+                                {% else %}
+                                    Translate a pantun to view its meaning-focused translation here.
+                                {% endif %}
+                            </div>
+                        </div>
                         <!-- Panel 2: Cultural Explanations Cards -->
                         <div id="panel-cultural" class="hidden h-full">
                             <div class="bg-brandBlush/90 dark:bg-[#1c1917]/90 border border-brandTaupe dark:border-brandTaupe/30 rounded-lg p-5 text-xs font-sans text-midnightViolet dark:text-brandBlush space-y-4 shadow-inner min-h-[260px] overflow-y-auto max-h-[380px]">
@@ -312,7 +326,10 @@
                         <i class="fa-solid fa-book-open"></i>
                         <span class="tooltip-text absolute left-14 whitespace-nowrap bg-midnightViolet text-brandBlush text-xs px-2.5 py-1 rounded shadow-lg border border-brandTaupe z-30 font-mono">Translation Workbench</span>
                     </button>
-
+                    <button onclick="switchTab('semantic')" id="tab-semantic" class="bookmark-tab has-tooltip relative w-12 h-12 rounded-r-lg bg-brandMint dark:bg-brandMint/90 text-midnightViolet flex items-center justify-center text-lg border-y border-r border-brandSage font-bold shadow-md hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <span class="tooltip-text absolute left-14 whitespace-nowrap bg-midnightViolet text-brandBlush text-xs px-2.5 py-1 rounded shadow-lg border border-brandTaupe z-30 font-mono">Semantic / Meaning</span>
+                    </button>
                     <button onclick="switchTab('cultural')" id="tab-cultural" class="bookmark-tab has-tooltip relative w-12 h-12 rounded-r-lg bg-brandSage dark:bg-brandSage/90 text-midnightViolet flex items-center justify-center text-lg border-y border-r border-brandSage-dark font-bold shadow-md hover:scale-105 transition-transform">
                         <i class="fa-solid fa-tree-city"></i>
                         <span class="tooltip-text absolute left-14 whitespace-nowrap bg-midnightViolet text-brandBlush text-xs px-2.5 py-1 rounded shadow-lg border border-brandTaupe z-30 font-mono">Cultural Explanations</span>
@@ -594,8 +611,11 @@
             }
         });
 
+       let currentActiveTab = 'translation';
+
         function switchTab(tabName) {
-            const panels = ['translation', 'cultural', 'diff'];
+            currentActiveTab = tabName;
+            const panels = ['translation', 'semantic', 'cultural', 'diff'];
             panels.forEach(p => {
                 const panelEl = document.getElementById(`panel-${p}`);
                 const tabEl = document.getElementById(`tab-${p}`);
@@ -603,7 +623,6 @@
                     if (p === tabName) {
                         panelEl.classList.remove('hidden');
                         tabEl.classList.add('active');
-                        // Refresh diff alignment if switching to diff tab
                         if (p === 'diff') updateDiffAlignment();
                     } else {
                         panelEl.classList.add('hidden');
@@ -612,7 +631,8 @@
                 }
             });
             const titles = {
-                translation: 'TRANSLATION',
+                translation: 'LITERAL TRANSLATION',
+                semantic: 'SEMANTIC MEANING',
                 cultural: 'CULTURAL EXPLANATIONS',
                 diff: 'LINE-BY-LINE ALIGNMENT'
             };
@@ -620,7 +640,8 @@
         }
 
         function copyToClipboard() {
-            const text = document.getElementById('translated-text').innerText;
+            const targetId = currentActiveTab === 'semantic' ? 'semantic-text' : 'translated-text';
+            const text = document.getElementById(targetId).innerText;
             navigator.clipboard.writeText(text);
             showToast("Copied translation to clipboard!");
         }
