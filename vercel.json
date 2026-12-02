@@ -8,7 +8,7 @@
   ],
   "routes": [
     {
-      "src": "/(.*\\.(css|js|png|jpg|ico))",
+      "src": "/static/(.*)",
       "dest": "/$1"
     },
     {
