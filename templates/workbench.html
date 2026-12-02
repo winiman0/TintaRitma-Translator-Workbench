@@ -422,13 +422,16 @@
         window.onresize = adjustPageHeight;
 
         function adjustPageHeight() {
-            const headerHeight = document.querySelector('header').offsetHeight;
-            const toolbarHeight = document.querySelector('section').offsetHeight;
+            const headerEl = document.querySelector('header');
+            const toolbarEl = document.querySelector('section');
+            const headerHeight = headerEl ? headerEl.offsetHeight : 64;
+            const toolbarHeight = toolbarEl ? toolbarEl.offsetHeight : 80;
             const ringSpine = document.getElementById('ring-spine');
             const spineHeight = ringSpine ? ringSpine.offsetHeight : 48;
-            
+
             const availableHeight = window.innerHeight - headerHeight - toolbarHeight - spineHeight - 40;
             const topPage = document.getElementById('top-page-container');
+            if (!topPage) return;
             if (availableHeight > 280) topPage.style.height = `${availableHeight}px`;
             else topPage.style.height = '360px';
         }
